@@ -5,7 +5,7 @@ The [SwaggerSocket](http://github.com/wordnik/swaggersocket) protocol is a JSON 
        the client explaining the handshake failure.
     3. If accepted, a success message will be returned containing a unique identity.
     4. After a successful handshake response, the client is allowed to send requests 
-       by passing back it's identity augmented with N requests.
+       by passing back its identity augmented with N requests.
 
 The server will asynchronously process all the requests and return responses as soon as they are available. There is no guarantee the responses will be returned in the same order as the requests were received. 
 
