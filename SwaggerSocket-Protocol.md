@@ -1,7 +1,7 @@
-The [SwaggerSocket](http://github.com/wordnik/swaggersocket) protocol is a JSON based protocol that runs preferably on top of the Websocket protocol, but can also be implemented using HTTP's long-polling Comet technique. The protocol workflow consists of:
+The [SwaggerSocket](http://github.com/wordnik/swaggersocket) protocol is a JSON based protocol that runs preferably on top of the WebSocket protocol, but can also be implemented using HTTP's long-polling Comet technique. The protocol workflow consists of:
 
     1. The client sends a handshake request 
-    2. If the server doesn't accept the handshake, an error message with be sent back to 
+    2. If the server doesn't accept the handshake, an error message will be sent back to 
        the client explaining the handshake failure.
     3. If accepted, a success message will be returned containing a unique identity.
     4. After a successful handshake response, the client is allowed to send requests 
@@ -9,7 +9,7 @@ The [SwaggerSocket](http://github.com/wordnik/swaggersocket) protocol is a JSON 
 
 The server will asynchronously process all the requests and return responses as soon as they are available. There is no guarantee the responses will be returned in the same order as the requests were received. 
 
-The connection between the client and the server can be, at any time, closed. In that scenario the client might re-handshake using the same 'identity', and resend its original list of requests or a subset of it. The server may decide to reprocess all requests or get the available cached responses. The client is always guaranteed to receive a response to its requests. The client may decide to drop its requests. In that case, the server must not cache previous responses, but must discard them automatically.
+The connection between the client and the server can be, at any time, closed. In that scenario, the client might re-handshake using the same 'identity', and resend its original list of requests or a subset of it. The server may decide to reprocess all requests or get the available cached responses. The client is always guaranteed to receive a response to its requests. The client may decide to drop its requests. In that case, the server must not cache previous responses but must discard them automatically.
 
 ### SwaggerSocket Protocol Workflow
 Initially, the client must send a handshake request. The client identity is represented by the 'identity' field. The identity field must be 0 and will be uniquely assigned by the server if the handshake succeeds. The client must reuse that identity for all subsequent requests to the server. All requests will be rejected if the server cannot validate the identity of the client.
@@ -53,7 +53,7 @@ If the server accepts the handshake, a message will be returned to the client us
 
 If the server doesn't accept the handshake, the following message will be returned (status code will be higher than 400):
 
-On a successful handshake, the client is now allowed to send requests using its identity, augmented with an array of requests. Requests will be rooted/mapped to their associate resource using the 'path' field and the correct operation is determined using this path and other properties:
+On a successful handshake, the client is now allowed to send requests using its identity, augmented with an array of requests. Requests will be rooted/mapped to their associated resource using the 'path' field and the correct operation is determined using this path and other properties:
 
 ```json
     {
@@ -135,4 +135,4 @@ If the server is unable to process the request(s), and error message must be sen
     ]
 ```
 
-The client can sent multiple requests and correlate the response using the request/response identity value.
+The client can send multiple requests and correlate the response using the request/response identity value.
